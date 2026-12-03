@@ -8,5 +8,11 @@ wheels/
 
 # Virtual environments
 .venv
+.ipynb_checkpoints/
 
 /data/
+
+
+# Large datasets (excluded from GitHub)
+# data/raw/
+# data/processed/ids_processed.csv
