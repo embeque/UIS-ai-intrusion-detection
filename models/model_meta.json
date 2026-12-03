@@ -1,0 +1,29 @@
+{
+  "model_name": "XGBoost",
+  "params": {
+    "n_estimators": 200,
+    "max_depth": 4,
+    "learning_rate": 0.1
+  },
+  "feature_key": "cols_sel_45",
+  "num_features": 45,
+  "class_names": [
+    "Normal",
+    "Brute-force",
+    "DDoS"
+  ],
+  "test_metrics": {
+    "Model": "XGBoost",
+    "Train_s": 14.93,
+    "Pred_s": 0.13,
+    "Accuracy": 0.9999243301765435,
+    "Macro_F1": 0.9991965812540592,
+    "MCC": 0.9996441084649659,
+    "BF_Prec": 0.9978150036416606,
+    "BF_Rec": 0.9978150036416606,
+    "BF_F1": 0.9978150036416606,
+    "DDoS_F1": 0.9998177225737572,
+    "Normal_FP": 6,
+    "FPR_%": 0.004
+  }
+}
