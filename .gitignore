@@ -10,7 +10,9 @@ wheels/
 .venv
 .ipynb_checkpoints/
 
-/data/
+# Large data excluded from GitHub
+/data/raw/
+/data/processed/ids_processed.csv
 
 
 # Large datasets (excluded from GitHub)

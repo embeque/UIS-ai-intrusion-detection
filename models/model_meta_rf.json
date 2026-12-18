@@ -1,0 +1,31 @@
+{
+  "model_name": "Random Forest",
+  "params": {
+    "n_estimators": 100,
+    "max_depth": null,
+    "min_samples_leaf": 1,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "feature_key": "cols_sel_45",
+  "num_features": 45,
+  "class_names": [
+    "Normal",
+    "Brute-force",
+    "DDoS"
+  ],
+  "test_metrics": {
+    "Model": "Random Forest",
+    "Train_s": 25.24,
+    "Pred_s": 0.33,
+    "Accuracy": 0.9998428395974366,
+    "Macro_F1": 0.9982654865916617,
+    "MCC": 0.9992607325255869,
+    "BF_Prec": 0.998533724340176,
+    "BF_Rec": 0.9919883466860888,
+    "BF_F1": 0.9952502740226525,
+    "DDoS_F1": 0.9996354546401417,
+    "Normal_FP": 9,
+    "FPR_%": 0.006
+  }
+}

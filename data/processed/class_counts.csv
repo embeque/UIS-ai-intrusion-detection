@@ -1,0 +1,6 @@
+Label_original,Class,Friday_DDoS,Monday,Tuesday,All
+BENIGN,Normal,93082,502650,412426,1008158
+DDoS,DDoS,128014,0,0,128014
+FTP-Patator,Brute-force,0,0,5931,5931
+SSH-Patator,Brute-force,0,0,3219,3219
+All,,221096,502650,421576,1145322

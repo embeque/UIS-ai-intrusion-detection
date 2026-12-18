@@ -1,6 +1,6 @@
 """
 detect.py - Core Detection Module (Group 7, Information Security, MNSUAM)
-Loads the saved XGBoost model and selected features to validate flow CSVs,
+Loads a saved model (XGBoost by default, or Random Forest) and selected features to validate flow CSVs,
 classify traffic (Normal, Brute-force, DDoS), and generate alerts/mitigations.
 
 CLI usage:
@@ -28,12 +28,19 @@ MITIGATION_MAP = {
 }
 
 
-def load_artifacts(models_dir: Path = MODELS_DIR):
+MODEL_FILES = {
+    "XGBoost": ("xgb_ids_model.joblib", "model_meta.json"),
+    "Random Forest": ("rf_ids_model.joblib", "model_meta_rf.json"),
+}
+
+
+def load_artifacts(models_dir: Path = MODELS_DIR, model_name: str = "XGBoost"):
     """Load the saved model, feature list, and metadata without retraining."""
-    model = joblib.load(models_dir / "xgb_ids_model.joblib")
+    model_file, meta_file = MODEL_FILES[model_name]
+    model = joblib.load(models_dir / model_file)
     with open(models_dir / "selected_features.json") as f:
         features = json.load(f)["cols_sel_45"]
-    with open(models_dir / "model_meta.json") as f:
+    with open(models_dir / meta_file) as f:
         meta = json.load(f)
     return model, features, meta
 
@@ -69,9 +76,11 @@ def _build_alert(predicted_class: str) -> str:
     return f"Predicted: {predicted_class} (not confirmed). Review the flow indicators before acting."
 
 
-def detect_flows(df: pd.DataFrame, models_dir: Path = MODELS_DIR) -> pd.DataFrame:
+def detect_flows(
+    df: pd.DataFrame, models_dir: Path = MODELS_DIR, model_name: str = "XGBoost"
+) -> pd.DataFrame:
     """Run intrusion detection on a DataFrame of flow records and return structured alerts."""
-    model, required_features, meta = load_artifacts(models_dir)
+    model, required_features, meta = load_artifacts(models_dir, model_name)
     clean_df = validate_and_prepare(df, required_features)
 
     X = clean_df[required_features]

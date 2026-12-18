@@ -1,0 +1,4 @@
+step,rows
+raw rows loaded,1201572
+after removing missing/infinite rows,1200837
+after removing duplicate rows,1145322
